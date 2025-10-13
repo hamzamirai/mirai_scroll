@@ -40,5 +40,10 @@
 - Update example code
 - Add comment
 
-# 1.0.0
-- initial release
+## 0.0.2
+
+* Fix bugs and handle exceptions.
+
+## 0.0.1
+
+* Initial release.

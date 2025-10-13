@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'scroll_content_with_key.dart';
@@ -36,51 +37,69 @@ class ScrollToId {
   /// This function is to scroll with animation.
   /// The first argument is id(String), not height(double).
   Future<void> animateTo(String id, {required Duration duration, required Curve curve}) async {
-    Function _function = (double offset) {
-      scrollController!.animateTo(offset, duration: duration, curve: curve);
-    };
-    _scroll(id: id, scrollFunction: _function);
+    void scrollFunction(double offset) {
+      if (scrollController != null) {
+        scrollController!.animateTo(offset, duration: duration, curve: curve);
+      }
+    }
+
+    _scroll(id: id, scrollFunction: scrollFunction);
   }
 
   /// This function is to jump.
   /// The first argument is id(String), not size(double).
   Future<void> jumpTo(String id) async {
-    Function _function = (double offset) {
-      scrollController!.jumpTo(offset);
-    };
-    _scroll(id: id, scrollFunction: _function);
+    void scrollFunction(double offset) {
+      if (scrollController != null) {
+        scrollController!.jumpTo(offset);
+      }
+    }
+
+    _scroll(id: id, scrollFunction: scrollFunction);
   }
 
   /// This function is to scroll to next id with animation.
   Future<void> animateToNext({required Duration duration, required Curve curve}) async {
-    Function _function = (double offset) {
-      scrollController!.animateTo(offset, duration: duration, curve: curve);
-    };
-    _scroll(id: _getNextId(number: 1), scrollFunction: _function);
+    void scrollFunction(double offset) {
+      if (scrollController != null) {
+        scrollController!.animateTo(offset, duration: duration, curve: curve);
+      }
+    }
+
+    _scroll(id: _getNextId(number: 1), scrollFunction: scrollFunction);
   }
 
   /// This function is to jump to next id.
   Future<void> jumpToNext() async {
-    Function _function = (double offset) {
-      scrollController!.jumpTo(offset);
-    };
-    _scroll(id: _getNextId(number: 1), scrollFunction: _function);
+    void scrollFunction(double offset) {
+      if (scrollController != null) {
+        scrollController!.jumpTo(offset);
+      }
+    }
+
+    _scroll(id: _getNextId(number: 1), scrollFunction: scrollFunction);
   }
 
   /// This function is to scroll to before id with animation.
   Future<void> animateToBefore({required Duration duration, required Curve curve}) async {
-    Function _function = (double offset) {
-      scrollController!.animateTo(offset, duration: duration, curve: curve);
-    };
-    _scroll(id: _getNextId(number: -1), scrollFunction: _function);
+    void scrollFunction(double offset) {
+      if (scrollController != null) {
+        scrollController!.animateTo(offset, duration: duration, curve: curve);
+      }
+    }
+
+    _scroll(id: _getNextId(number: -1), scrollFunction: scrollFunction);
   }
 
   /// This function is to jump to before id.
   Future<void> jumpToBefore() async {
-    Function _function = (double offset) {
-      scrollController!.jumpTo(offset);
-    };
-    _scroll(id: _getNextId(number: -1), scrollFunction: _function);
+    void scrollFunction(double offset) {
+      if (scrollController != null) {
+        scrollController!.jumpTo(offset);
+      }
+    }
+
+    _scroll(id: _getNextId(number: -1), scrollFunction: scrollFunction);
   }
 
   /// get next id by position
@@ -127,7 +146,9 @@ class ScrollToId {
             break;
           }
         } catch (e) {
-          print('$e');
+          if (kDebugMode) {
+            debugPrint(e.toString());
+          }
           break;
         }
       } else {
@@ -140,7 +161,9 @@ class ScrollToId {
             sumSize += scrollContents.key!.currentContext!.size!.width;
           }
         } catch (e) {
-          print('$e');
+          if (kDebugMode) {
+            debugPrint(e.toString());
+          }
         }
       }
     }
