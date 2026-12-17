@@ -15,6 +15,10 @@ class ScrollToId {
 
   ScrollToId({this.scrollController});
 
+  void dispose() {
+    scrollContentsList.clear();
+  }
+
   /// Get id by scroll position
   String? idPosition() {
     double sumSize = 0;

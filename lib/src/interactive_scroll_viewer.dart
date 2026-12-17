@@ -40,6 +40,8 @@ class _InteractiveScrollViewerState extends State<InteractiveScrollViewer> {
     /// Set scrollDirection
     widget.scrollToId!.scrollDirection = widget.scrollDirection;
 
+    widget.scrollToId!.scrollContentsList.clear();
+
     /// Convert ScrollContent to ScrollContentWithKey
     for (ScrollContent scrollContents in widget.children) {
       if (_idList.contains(scrollContents.id)) {

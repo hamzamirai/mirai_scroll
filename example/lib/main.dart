@@ -79,7 +79,7 @@ class _MyAppState extends State<MyApp> {
               child: Container(
                 alignment: Alignment.center,
                 width: double.infinity,
-                height: 200,
+                height: 900,
                 color: _colorList[index % _colorList.length],
                 child: Text(
                   '$index',
